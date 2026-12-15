@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soluciones Guazú | Software Ágil y Automatización B2B en Posadas, Misiones</title>
+  <meta name="description" content="Tecnología práctica que se paga sola. Sistemas llave en mano en 48-72 hs para comercios, peluquerías, flotas y PyMEs en Itaembé Guazú, Posadas y el NEA." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            guazu: {
+              navy: '#050C24',
+              navyLight: '#0A1638',
+              blue: '#0052FF',
+              cyan: '#00D4FF',
+              purple: '#7A1CFF',
+              surface: '#F4F7FB'
+            }
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 35px -5px rgba(0, 212, 255, 0.35)',
+            'glow-purple': '0 0 40px -10px rgba(122, 28, 255, 0.4)',
+            'card': '0 10px 30px -5px rgba(5, 12, 36, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados para deslizadores y efectos sutiles */
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #050C24;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .hero-grid {
+      background-image: 
+        radial-gradient(circle at 18% 25%, rgba(0, 212, 255, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 82% 70%, rgba(122, 28, 255, 0.18) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #00D4FF 0%, #3898FF 48%, #9D50FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gradient-border {
+      position: relative;
+      background: #0A1638;
+      border-radius: 1.25rem;
+    }
+    .gradient-border::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 1.25rem;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.5), rgba(122,28,255,0.4));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      background: linear-gradient(135deg, #0052FF, #00D4FF);
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 82, 255, 0.45);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-guazu-cyan selection:text-guazu-navy">
+
+  <!-- ===================================================================== -->
+  <!-- 1. NAVBAR FIJO CON LOGO SVG FIEL A LA MARCA                           -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-guazu-navy/90 backdrop-blur-md border-b border-white/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo SVG Oficial Soluciones Guazú -->
+      <a href="#inicio" class="flex items-center group focus:outline-none" aria-label="Soluciones Guazú Inicio">
+        <svg class="h-11 sm:h-12 w-auto" viewBox="0 0 380 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="guazuHexGrad" x1="15" y1="15" x2="95" y2="95" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00D4FF"/>
+              <stop offset="50%" stop-color="#0052FF"/>
+              <stop offset="100%" stop-color="#7A1CFF"/>
+            </linearGradient>
+            <linearGradient id="guazuSwooshGrad" x1="10" y1="65" x2="75" y2="95" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00D4FF"/>
+              <stop offset="100%" stop-color="#0052FF"/>
+            </linearGradient>
+            <linearGradient id="guazuLineGrad" x1="0" y1="15" x2="0" y2="95" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00D4FF"/>
+              <stop offset="100%" stop-color="#0052FF"/>
+            </linearGradient>
+            <linearGradient id="guazuAccentGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00D4FF"/>
+              <stop offset="100%" stop-color="#0052FF"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Órbita / Swoosh inferior izquierdo -->
+          <path d="M22 44C8 56 6 77 20 88C33 98 55 95 68 86C50 91 31 89 23 78C16 68 18 54 22 44Z" fill="url(#guazuSwooshGrad)"/>
+
+          <!-- Hexágono con 'G' y flecha ascendente -->
+          <path d="M56 14L92 34V58L66 58L72 50L50 50L38 62L50 74L75 74L75 63L92 63V76L56 96L20 76V34L56 14ZM56 28L33 41V69L56 82L79 69V66H64V62H53L63 52L56 45L42 59L36 53L56 33L70 47L79 47V41L56 28Z" fill="url(#guazuHexGrad)"/>
+          <!-- Flecha central ascendente -->
+          <path d="M44 63L59 48L53 42H72V61L66 55L51 70L44 63Z" fill="url(#guazuHexGrad)"/>
+
+          <!-- Píxeles digitales flotando arriba a la derecha -->
+          <rect x="94" y="14" width="9" height="9" rx="1.5" fill="#00D4FF"/>
+          <rect x="107" y="8" width="8" height="8" rx="1.5" fill="#00D4FF" fill-opacity="0.85"/>
+          <rect x="106" y="21" width="9" height="9" rx="1.5" fill="#7A1CFF"/>
+          <rect x="95" y="28" width="7" height="7" rx="1.5" fill="#0052FF"/>
+
+          <!-- Separador vertical degradado -->
+          <rect x="126" y="18" width="2.5" height="74" rx="1.25" fill="url(#guazuLineGrad)"/>
+
+          <!-- Tipografía: Soluciones -->
+          <text x="142" y="45" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="29" letter-spacing="-0.02em">Soluciones</text>
+          
+          <!-- Tipografía: Guazu -->
+          <text x="140" y="85" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="43" letter-spacing="-0.03em">Guazu</text>
+          
+          <!-- Tilde cian característica sobre la 'ú' -->
+          <path d="M268 49L281 43L279 50L266 56L268 49Z" fill="url(#guazuAccentGrad)"/>
+        </svg>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+        <a href="#soluciones" class="hover:text-guazu-cyan transition-colors">Soluciones</a>
+        <a href="#calculadora" class="hover:text-guazu-cyan transition-colors">Calculadora de Ahorro</a>
+        <a href="#metodologia" class="hover:text-guazu-cyan transition-colors">Metodología 48-72hs</a>
+        <a href="#ubicacion" class="hover:text-guazu-cyan transition-colors">Ubicación</a>
+      </nav>
+
+      <!-- CTA Navbar -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="https://wa.me/5493764000000?text=Hola%20Soluciones%20Guaz%C3%BA!%20Quiero%20agendar%20una%20demo%20gratuita%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-guazu-navy bg-gradient-to-r from-guazu-cyan to-[#38E1FF] hover:brightness-110 shadow-glow-cyan transition-all">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Agendar Demo
+        </a>
+      </div>
+
+      <!-- Botón Menú Mobile -->
+      <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-slate-200 hover:bg-white/10 focus:outline-none" aria-label="Abrir menú">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Menú Desplegable Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-guazu-navyLight border-b border-white/10 px-4 pt-3 pb-6 space-y-3">
+      <a href="#soluciones" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5 hover:text-guazu-cyan">Soluciones por Rubro</a>
+      <a href="#calculadora" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5 hover:text-guazu-cyan">Calculadora de Ahorro</a>
+      <a href="#metodologia" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5 hover:text-guazu-cyan">Metodología 48-72hs</a>
+      <a href="#ubicacion" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5 hover:text-guazu-cyan">Ubicación y Contacto</a>
+      <a href="https://wa.me/5493764000000?text=Hola%20Soluciones%20Guaz%C3%BA!%20Quiero%20agendar%20una%20demo%20gratuita%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer"
+         class="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-base font-bold text-guazu-navy bg-gradient-to-r from-guazu-cyan to-[#38E1FF]">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        Agendar Demo por WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION SOBRE FONDO #050C24                                   -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-guazu-navy hero-grid text-white overflow-hidden">
+    <!-- Orbes luminosos ambientales -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-guazu-cyan/20 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-1/2 -right-24 w-96 h-96 bg-guazu-purple/25 rounded-full blur-[130px] pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        
+        <!-- Badge de Ubicación -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-guazu-cyan/30 text-guazu-cyan text-xs sm:text-sm font-semibold tracking-wide mb-8 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-guazu-cyan animate-pulse"></span>
+          Itaembé Guazú · Posadas, Misiones · Alcance NEA
+        </div>
+
+        <!-- Título Principal -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] mb-6">
+          Tecnología práctica <br class="hidden sm:inline" />
+          <span class="gradient-text">que se paga sola</span>
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10">
+          Reemplazá cuadernos, planillas desordenadas y caos operativo por sistemas simples desde tu celular. <strong class="text-white font-semibold">Implementación llave en mano en 48 a 72 horas.</strong>
+        </p>
+
+        <!-- Botones CTA -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <a href="#soluciones"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-guazu-blue to-guazu-purple hover:brightness-110 shadow-glow-purple transition-all">
+            Ver Soluciones por Rubro
+            <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+          </a>
+
+          <a href="https://wa.me/5493764000000?text=Hola%20Soluciones%20Guaz%C3%BA!%20Me%20interesa%20pedir%20una%20demo%20gratis%20para%20ordenar%20mi%20negocio." target="_blank" rel="noopener noreferrer"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-base font-bold text-guazu-navy bg-guazu-cyan hover:bg-[#33DDFF] shadow-glow-cyan transition-all">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+            Pedir Demo Gratis por WhatsApp
+          </a>
+        </div>
+
+        <!-- Métricas Clave -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto">
+          <div class="gradient-border p-5 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-guazu-cyan font-display mb-1">48–72 hs</div>
+            <div class="text-xs sm:text-sm text-slate-300 font-medium">Implementación Llave en Mano</div>
+          </div>
+          <div class="gradient-border p-5 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-white font-display mb-1">24/7</div>
+            <div class="text-xs sm:text-sm text-slate-300 font-medium">Automatización WhatsApp / Telegram</div>
+          </div>
+          <div class="gradient-border p-5 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-guazu-cyan font-display mb-1">100%</div>
+            <div class="text-xs sm:text-sm text-slate-300 font-medium">Soporte Local en Posadas y NEA</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. CATÁLOGO DE 5 SOLUCIONES EMPAQUETADAS                              -->
+  <!-- ===================================================================== -->
+  <section id="soluciones" class="py-20 lg:py-28 bg-guazu-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Encabezado de Sección -->
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-guazu-blue bg-guazu-blue/10 mb-3">
+          Sistemas Cerrados y Replicables
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-guazu-navy tracking-tight mb-4">
+          Soluciones diseñadas para resolver problemas reales de caja y operación
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          No vendemos horas de programación interminables. Elegí el sistema probado para tu rubro y lo dejamos funcionando en tu celular en menos de 72 horas.
+        </p>
+      </div>
+
+      <!-- Filtros / Pestañas por Rubro -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="filter-buttons">
+        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-guazu-navy text-white shadow-md transition-all">
+          Todos los Rubros (5)
+        </button>
+        <button data-filter="comercio" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition-all">
+          Kioscos y Almacenes
+        </button>
+        <button data-filter="turnos" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition-all">
+          Peluquerías y Estética
+        </button>
+        <button data-filter="flota" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition-all">
+          Flotas y PyMEs
+        </button>
+        <button data-filter="web" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition-all">
+          Gastronomía y Web
+        </button>
+        <button data-filter="torneos" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition-all">
+          Bares y Clubes
+        </button>
+      </div>
+
+      <!-- Grid de Tarjetas de Soluciones -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="solutions-grid">
+        
+        <!-- 1. GUAZÚ COMERCIO -->
+        <article data-category="comercio" class="solution-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-guazu-blue to-guazu-cyan text-white flex items-center justify-center shadow-md">
+                <i data-lucide="store" class="w-6 h-6"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-guazu-blue">
+                Kioscos · Despensas · Almacenes
+              </span>
+            </div>
+
+            <h3 class="text-2xl font-extrabold text-guazu-navy mb-2">Guazú Comercio</h3>
+            
+            <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-100 mb-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-red-700 mb-1">Problema que resuelve:</p>
+              <p class="text-sm text-slate-700">Fugas de dinero en caja, cuadernos de "fiado" que nunca se cobran completos y quiebres de stock en productos clave.</p>
+            </div>
+
+            <ul class="space-y-3 text-sm text-slate-700 mb-7">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-blue shrink-0 mt-0.5"></i>
+                <span><strong>Control de caja diaria</strong> claro y rápido desde celular o PC.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-blue shrink-0 mt-0.5"></i>
+                <span><strong>Cuenta corriente ("Fiado Digital")</strong> con historial por cliente y saldo exacto.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-blue shrink-0 mt-0.5"></i>
+                <span><strong>Alertas automáticas de reposición</strong> por WhatsApp o Telegram antes de quedarte sin mercadería.</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/5493764000000?text=Hola%20Soluciones%20Guaz%C3%BA!%20Quiero%20solicitar%20una%20demo%20de%20*Guaz%C3%BA%20Comercio*%20para%20mi%20local." target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white bg-guazu-navy hover:bg-guazu-blue transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4 text-guazu-cyan"></i>
+            Solicitar Demo de este sistema
+          </a>
+        </article>
+
+        <!-- 2. GUAZÚ TURNOS -->
+        <article data-category="turnos" class="solution-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-guazu-purple to-guazu-blue text-white flex items-center justify-center shadow-md">
+                <i data-lucide="calendar-check-2" class="w-6 h-6"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-guazu-purple">
+                Peluquerías · Barberías · Estética
+              </span>
+            </div>
+
+            <h3 class="text-2xl font-extrabold text-guazu-navy mb-2">Guazú Turnos</h3>
+            
+            <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-100 mb-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-red-700 mb-1">Problema que resuelve:</p>
+              <p class="text-sm text-slate-700">Sillones vacíos por clientes que olvidan su turno, mensajes perdidos a cualquier hora y desorden al liquidar comisiones.</p>
+            </div>
+
+            <ul class="space-y-3 text-sm text-slate-700 mb-7">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-purple shrink-0 mt-0.5"></i>
+                <span><strong>Agenda web autogestionable 24/7</strong> con link directo para tu bio de Instagram y WhatsApp.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-purple shrink-0 mt-0.5"></i>
+                <span><strong>Recordatorios automáticos por WhatsApp</strong> que reducen drásticamente las inasistencias.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-purple shrink-0 mt-0.5"></i>
+                <span><strong>Cierre de caja por profesional</strong> con servicios realizados y porcentajes al instante.</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/5493764000000?text=Hola%20Soluciones%20Guaz%C3%BA!%20Quiero%20solicitar%20una%20demo%20de%20*Guaz%C3%BA%20Turnos*%20para%20mi%20sal%C3%B3n%2Fbarber%C3%ADa." target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white bg-guazu-navy hover:bg-guazu-purple transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4 text-guazu-cyan"></i>
+            Solicitar Demo de este sistema
+          </a>
+        </article>
+
+        <!-- 3. GUAZÚ FLOTA -->
+        <article data-category="flota" class="solution-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-guazu-navy to-guazu-blue text-white flex items-center justify-center shadow-md">
+                <i data-lucide="truck" class="w-6 h-6 text-guazu-cyan"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-50 text-sky-700">
+                PyMEs · Talleres · Corralones
+              </span>
+            </div>
+
+            <h3 class="text-2xl font-extrabold text-guazu-navy mb-2">Guazú Flota</h3>
+            
+            <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-100 mb-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-red-700 mb-1">Problema que resuelve:</p>
+              <p class="text-sm text-slate-700">Sobreconsumo o desvíos de combustible, roturas costosas por olvidar cambios de aceite y multas por VTV o seguros vencidos.</p>
+            </div>
+
+            <ul class="space-y-3 text-sm text-slate-700 mb-7">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-blue shrink-0 mt-0.5"></i>
+                <span><strong>Control real de cargas de combustible</strong> con cálculo automático de rendimiento km/litro.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-blue shrink-0 mt-0.5"></i>
+                <span><strong>Alertas preventivas por Telegram</strong> de VTV, seguros, patentes y service por kilometraje.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-blue shrink-0 mt-0.5"></i>
+                <span><strong>Detección de desvíos operativos</strong> y tablero de gastos por vehículo o chofer.</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/5493764000000?text=Hola%20Soluciones%20Guaz%C3%BA!%20Quiero%20solicitar%20una%20demo%20de%20*Guaz%C3%BA%20Flota*%20para%20controlar%20nuestros%20veh%C3%ADculos." target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white bg-guazu-navy hover:bg-guazu-blue transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4 text-guazu-cyan"></i>
+            Solicitar Demo de este sistema
+          </a>
+        </article>
+
+        <!-- 4. GUAZÚ WEB & PRESENCIA LOCAL -->
+        <article data-category="web" class="solution-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-guazu-cyan to-guazu-blue text-guazu-navy flex items-center justify-center shadow-md">
+                <i data-lucide="globe" class="w-6 h-6 text-white"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-guazu-blue">
+                Gastronomía · Profesionales
+              </span>
+            </div>
+
+            <h3 class="text-2xl font-extrabold text-guazu-navy mb-2">Guazú Web & Presencia Local</h3>
+            
+            <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-100 mb-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-red-700 mb-1">Problema que resuelve:</p>
+              <p class="text-sm text-slate-700">Depender de PDFs pesados que nadie descarga, perder clientes que buscan en Google Maps y responder precios uno por uno.</p>
+            </div>
+
+            <ul class="space-y-3 text-sm text-slate-700 mb-7">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-blue shrink-0 mt-0.5"></i>
+                <span><strong>Landing pages ultrarrápidas</strong> diseñadas para convertir visitas en consultas reales.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-blue shrink-0 mt-0.5"></i>
+                <span><strong>Catálogo o menú digital</strong> con carrito y pedido armado directo a WhatsApp Business.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-blue shrink-0 mt-0.5"></i>
+                <span><strong>Optimización en Google Maps</strong> para aparecer primero cuando te buscan en tu zona.</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/5493764000000?text=Hola%20Soluciones%20Guaz%C3%BA!%20Quiero%20solicitar%20una%20demo%20de%20*Guaz%C3%BA%20Web%20%26%20Presencia%20Local*." target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white bg-guazu-navy hover:bg-guazu-blue transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4 text-guazu-cyan"></i>
+            Solicitar Demo de este sistema
+          </a>
+        </article>
+
+        <!-- 5. GUAZÚ TORNEOS -->
+        <article data-category="torneos" class="solution-card bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-guazu-purple via-guazu-blue to-guazu-cyan text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="trophy" class="w-6 h-6"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-guazu-purple">
+                  Bares · Clubes · Empresas (Licencia B2B)
+                </span>
+              </div>
+
+              <h3 class="text-2xl font-extrabold text-guazu-navy mb-2">Guazú Torneos (Motor Prode Misiones)</h3>
+              
+              <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-100 mb-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-red-700 mb-1">Oportunidad comercial:</p>
+                <p class="text-sm text-slate-700">Atraer clientes recurrentes los días de partido, generar comunidad de marca y crear acciones promocionales virales sin planillas manuales.</p>
+              </div>
+
+              <ul class="space-y-3 text-sm text-slate-700 mb-6 lg:mb-0">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-purple shrink-0 mt-0.5"></i>
+                  <span><strong>Plataforma Marca Blanca:</strong> Tu logo, tus colores y tus premios para clientes o empleados.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-purple shrink-0 mt-0.5"></i>
+                  <span><strong>Tabla de posiciones en tiempo real</strong> con cálculo automático de puntos tras cada fecha.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-guazu-purple shrink-0 mt-0.5"></i>
+                  <span><strong>Motor probado en producción</strong> listo para lanzar en 48 horas para copas, ligas o torneos internos.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-5 bg-guazu-navy text-white rounded-2xl p-6 flex flex-col justify-between h-full">
+              <div>
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-guazu-cyan mb-2">Ideal para eventos y fechas clave</span>
+                <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                  Convertí cada fecha de fútbol en mesas llenas en tu bar o en participación activa dentro de tu empresa o club.
+                </p>
+              </div>
+              <a href="https://wa.me/5493764000000?text=Hola%20Soluciones%20Guaz%C3%BA!%20Quiero%20solicitar%20una%20demo%20de%20*Guaz%C3%BA%20Torneos*%20(Prode%20Marca%20Blanca)." target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-guazu-navy bg-guazu-cyan hover:brightness-110 transition-all">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Solicitar Demo de este sistema
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. CALCULADORA INTERACTIVA DE AHORRO / ROI                            -->
+  <!-- ===================================================================== -->
+  <section id="calculadora" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-guazu-purple bg-guazu-purple/10 mb-3">
+          Retorno de Inversión Real
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-guazu-navy tracking-tight mb-4">
+          ¿Cuánto te cuesta seguir con cuaderno y papel?
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          Seleccioná tu rubro y mové los controles para estimar cuánto dinero y tiempo operativo recuperás cada mes al automatizar tu negocio.
+        </p>
+      </div>
+
+      <div class="bg-guazu-surface rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-card">
+        
+        <!-- Selector de Rubro Calculadora -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10" id="roi-tabs">
+          <button type="button" data-roi="kiosco" class="roi-tab active flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl font-bold text-sm bg-guazu-navy text-white shadow-md transition-all">
+            <i data-lucide="store" class="w-4 h-4 text-guazu-cyan"></i>
+            Kiosco / Almacén
+          </button>
+          <button type="button" data-roi="peluqueria" class="roi-tab flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all">
+            <i data-lucide="scissors" class="w-4 h-4 text-guazu-purple"></i>
+            Peluquería / Estética
+          </button>
+          <button type="button" data-roi="flota" class="roi-tab flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all">
+            <i data-lucide="truck" class="w-4 h-4 text-guazu-blue"></i>
+            Flota / Corralón
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Sliders Dinámicos -->
+          <div class="lg:col-span-7 space-y-7 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80">
+            
+            <!-- Slider 1 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label id="slider1-label" for="slider1" class="text-sm sm:text-base font-bold text-guazu-navy">
+                  Facturación diaria promedio
+                </label>
+                <span id="slider1-value" class="px-3 py-1 rounded-lg bg-blue-50 text-guazu-blue font-extrabold text-sm sm:text-base">
+                  $ 250.000
+                </span>
+              </div>
+              <input id="slider1" type="range" min="80000" max="1500000" step="10000" value="250000" class="w-full" />
+              <div class="flex justify-between text-xs text-slate-400 mt-1">
+                <span id="slider1-min">$ 80.000</span>
+                <span id="slider1-max">$ 1.500.000</span>
+              </div>
+            </div>
+
+            <!-- Slider 2 -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label id="slider2-label" for="slider2" class="text-sm sm:text-base font-bold text-guazu-navy">
+                  Horas semanales ordenando cuadernos / stock
+                </label>
+                <span id="slider2-value" class="px-3 py-1 rounded-lg bg-purple-50 text-guazu-purple font-extrabold text-sm sm:text-base">
+                  8 hs / sem
+                </span>
+              </div>
+              <input id="slider2" type="range" min="2" max="25" step="1" value="8" class="w-full" />
+              <div class="flex justify-between text-xs text-slate-400 mt-1">
+                <span id="slider2-min">2 hs</span>
+                <span id="slider2-max">25 hs</span>
+              </div>
+            </div>
+
+            <p id="roi-explanation" class="text-xs sm:text-sm text-slate-500 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              Estimación basada en un 4,5% de merma evitada (fiados olvidados, errores de caja y quiebres de stock) más el 75% del tiempo administrativo recuperado.
+            </p>
+          </div>
+
+          <!-- Resultado en Tiempo Real -->
+          <div class="lg:col-span-5 bg-guazu-navy text-white rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-xl">
+            <div class="absolute -right-10 -top-10 w-40 h-40 bg-guazu-cyan/20 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-guazu-cyan mb-2">
+              Ahorro mensual estimado
+            </span>
+            <div id="roi-money-output" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white font-display tracking-tight mb-2">
+              $ 337.500
+            </div>
+            <p class="text-xs text-slate-400 mb-6">Pesos argentinos recuperados por mes en tu operación</p>
+
+            <div class="border-t border-white/10 pt-5 mb-6 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-400">Tiempo libre recuperado</div>
+                <div id="roi-hours-output" class="text-xl font-extrabold text-guazu-cyan">24 hs / mes</div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-slate-400">Puesta en marcha</div>
+                <div class="text-xl font-extrabold text-white">48–72 hs</div>
+              </div>
+            </div>
+
+            <a id="roi-whatsapp-btn" href="https://wa.me/5493764000000?text=Hola%20Soluciones%20Guaz%C3%BA!%20Calcul%C3%A9%20un%20ahorro%20estimado%20de%20%24337.500%2Fmes%20en%20mi%20negocio%20y%20quiero%20ver%20una%20demo." target="_blank" rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-guazu-navy bg-guazu-cyan hover:brightness-110 transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              Quiero recuperar este dinero
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. METODOLOGÍA 'LLAVE EN MANO' Y MODELO TRANSPARENTE                  -->
+  <!-- ===================================================================== -->
+  <section id="metodologia" class="py-20 lg:py-28 bg-guazu-navy text-white relative overflow-hidden">
+    <div class="absolute inset-0 hero-grid opacity-60 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-guazu-cyan bg-guazu-cyan/10 border border-guazu-cyan/30 mb-3">
+          Cero Riesgo · Sin Letra Chica
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+          Metodología Llave en Mano en 3 pasos
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Primero ves el sistema funcionando en vivo. Si te sirve para tu negocio, lo implementamos en tiempo récord con un esquema transparente.
+        </p>
+      </div>
+
+      <!-- 3 Pasos Visuales -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14">
+        
+        <!-- Paso 1 -->
+        <div class="gradient-border p-7 relative">
+          <div class="w-12 h-12 rounded-2xl bg-guazu-cyan/15 border border-guazu-cyan/40 text-guazu-cyan font-display font-extrabold text-xl flex items-center justify-center mb-5">
+            01
+          </div>
+          <h3 class="text-xl font-extrabold mb-3">Demo funcional en vivo antes de pagar</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Nos reunimos 15 minutos (presencial en Posadas o por videollamada) y probás el sistema desde tu propio celular antes de tomar cualquier decisión.
+          </p>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="gradient-border p-7 relative">
+          <div class="w-12 h-12 rounded-2xl bg-guazu-blue/25 border border-guazu-blue/60 text-guazu-cyan font-display font-extrabold text-xl flex items-center justify-center mb-5">
+            02
+          </div>
+          <h3 class="text-xl font-extrabold mb-3">50% adelanto y puesta en marcha en 48–72 hs</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Configuramos tu marca, cargamos tus productos, servicios o vehículos, conectamos las alertas a tu WhatsApp/Telegram y capacitamos a tu equipo.
+          </p>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="gradient-border p-7 relative">
+          <div class="w-12 h-12 rounded-2xl bg-guazu-purple/25 border border-guazu-purple/60 text-guazu-cyan font-display font-extrabold text-xl flex items-center justify-center mb-5">
+            03
+          </div>
+          <h3 class="text-xl font-extrabold mb-3">50% contra entrega + Abono mensual todo incluido</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Abonás el saldo recién cuando el sistema está operando. El abono mensual cubre servidores en la nube, base de datos, backups diarios, mejoras y soporte directo por WhatsApp.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Banner de Garantía de Soporte -->
+      <div class="bg-guazu-navyLight border border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-guazu-cyan text-guazu-navy flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="text-lg font-extrabold text-white">Todo incluido en tu abono mensual</h4>
+            <p class="text-sm text-slate-300">Alojamiento 24/7 · Copias de seguridad automáticas · Soporte técnico humano por WhatsApp · Actualizaciones continuas.</p>
+          </div>
+        </div>
+        <a href="#contacto" class="w-full lg:w-auto text-center px-6 py-3.5 rounded-xl text-sm font-bold text-guazu-navy bg-white hover:bg-guazu-cyan transition-colors shrink-0">
+          Consultar valores para mi rubro
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SECCIÓN DE PRESENCIA LOCAL Y CONTACTO INTERACTIVO                  -->
+  <!-- ===================================================================== -->
+  <section id="ubicacion" class="py-20 lg:py-28 bg-guazu-surface">
+    <div id="contacto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Columna Izquierda: Presencia Local Posadas / NEA -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-guazu-blue bg-guazu-blue/10">
+            Presencia Local y Regional
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-guazu-navy tracking-tight">
+            De Itaembé Guazú para todo Posadas, Misiones y el NEA
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed">
+            Entendemos la realidad del comerciante y la PyME misionera porque trabajamos codo a codo en el territorio. Visitamos tu local en Posadas o implementamos de forma remota en toda la provincia y el Nordeste Argentino.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-slate-200/80">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-guazu-blue flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-guazu-navy text-sm">Base Operativa</h4>
+                <p class="text-sm text-slate-600">Calle Araticú N° 12448, Itaembé Guazú, Posadas, Misiones, Argentina.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-slate-200/80">
+              <div class="w-10 h-10 rounded-xl bg-purple-50 text-guazu-purple flex items-center justify-center shrink-0">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-guazu-navy text-sm">Cobertura de Implementación</h4>
+                <p class="text-sm text-slate-600">Atención presencial en Posadas y Garupá · Despliegue remoto inmediato en Misiones, Corrientes, Chaco y Formosa.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-slate-200/80">
+              <div class="w-10 h-10 rounded-xl bg-cyan-50 text-sky-700 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-guazu-navy text-sm">Horario Comercial y Soporte</h4>
+                <p class="text-sm text-slate-600">Lunes a Sábados de 8:00 a 20:00 hs · Monitoreo de sistemas 24/7.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Formulario Rápido hacia WhatsApp Business -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-card">
+          <div class="mb-6">
+            <h3 class="text-2xl font-extrabold text-guazu-navy mb-2">Pedí tu Demo sin compromiso</h3>
+            <p class="text-sm text-slate-600">Completá estos 4 datos y se abrirá WhatsApp con tu consulta estructurada para responderte al instante.</p>
+          </div>
+
+          <form id="whatsapp-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="lead-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Tu Nombre / Negocio *</label>
+                <input type="text" id="lead-name" required placeholder="Ej: Carlos - Kiosco El Sol"
+                       class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-guazu-navy focus:outline-none focus:border-guazu-blue focus:bg-white transition-all" />
+              </div>
+
+              <div>
+                <label for="lead-city" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Barrio o Localidad *</label>
+                <input type="text" id="lead-city" required placeholder="Ej: Itaembé Guazú, Posadas"
+                       class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-guazu-navy focus:outline-none focus:border-guazu-blue focus:bg-white transition-all" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="lead-rubro" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Rubro de tu negocio *</label>
+                <select id="lead-rubro" required
+                        class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-guazu-navy focus:outline-none focus:border-guazu-blue focus:bg-white transition-all">
+                  <option value="Kiosco / Despensa / Almacén">Kiosco / Despensa / Almacén</option>
+                  <option value="Peluquería / Barbería / Estética">Peluquería / Barbería / Estética</option>
+                  <option value="PyME con Flota / Taller / Corralón">PyME con Flota / Taller / Corralón</option>
+                  <option value="Gastronomía / Comercio / Profesional">Gastronomía / Comercio / Profesional</option>
+                  <option value="Bar / Club / Empresa (Torneos)">Bar / Club / Empresa (Torneos)</option>
+                  <option value="Otro rubro">Otro rubro</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="lead-solution" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Solución de interés *</label>
+                <select id="lead-solution" required
+                        class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-guazu-navy focus:outline-none focus:border-guazu-blue focus:bg-white transition-all">
+                  <option value="Guazú Comercio (Caja, Stock y Fiado)">Guazú Comercio (Caja, Stock y Fiado)</option>
+                  <option value="Guazú Turnos (Agenda y Recordatorios)">Guazú Turnos (Agenda y Recordatorios)</option>
+                  <option value="Guazú Flota (Combustible y Vencimientos)">Guazú Flota (Combustible y Vencimientos)</option>
+                  <option value="Guazú Web & Presencia Local">Guazú Web & Presencia Local</option>
+                  <option value="Guazú Torneos (Prode Marca Blanca)">Guazú Torneos (Prode Marca Blanca)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="lead-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">¿Qué problema querés resolver primero? (Opcional)</label>
+              <textarea id="lead-notes" rows="2" placeholder="Ej: Queremos dejar de anotar el fiado en cuaderno y controlar mejor el stock..."
+                        class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-guazu-navy focus:outline-none focus:border-guazu-blue focus:bg-white transition-all"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-guazu-blue to-guazu-purple hover:brightness-110 shadow-lg transition-all">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              Enviar consulta por WhatsApp Business
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. FOOTER PROFESIONAL Y BOTÓN FLOTANTE DE WHATSAPP                    -->
+  <!-- ===================================================================== -->
+  <footer class="bg-guazu-navy text-slate-300 border-t border-white/10 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        
+        <div class="md:col-span-5 space-y-4">
+          <a href="#inicio" class="inline-block">
+            <span class="font-display text-2xl font-extrabold text-white tracking-tight">
+              Soluciones <span class="text-guazu-cyan">Guazú</span>
+            </span>
+          </a>
+          <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+            Estudio de desarrollo de software ágil, automatización operativa y soluciones digitales B2B impulsado por Inteligencia Artificial. Tecnología práctica que se paga sola.
+          </p>
+          <p class="text-xs text-slate-400">
+            Calle Araticú N° 12448 · Itaembé Guazú, Posadas, Misiones, Argentina.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Soluciones Empaquetadas</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#soluciones" class="hover:text-guazu-cyan transition-colors">Guazú Comercio (Kioscos y Almacenes)</a></li>
+            <li><a href="#soluciones" class="hover:text-guazu-cyan transition-colors">Guazú Turnos (Peluquerías y Estética)</a></li>
+            <li><a href="#soluciones" class="hover:text-guazu-cyan transition-colors">Guazú Flota (Control Vehicular PyME)</a></li>
+            <li><a href="#soluciones" class="hover:text-guazu-cyan transition-colors">Guazú Web & Presencia Local</a></li>
+            <li><a href="#soluciones" class="hover:text-guazu-cyan transition-colors">Guazú Torneos (Licencia B2B)</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Navegación</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#inicio" class="hover:text-guazu-cyan transition-colors">Inicio</a></li>
+            <li><a href="#calculadora" class="hover:text-guazu-cyan transition-colors">Calculadora de Ahorro</a></li>
+            <li><a href="#metodologia" class="hover:text-guazu-cyan transition-colors">Metodología 48–72 hs</a></li>
+            <li><a href="#ubicacion" class="hover:text-guazu-cyan transition-colors">Ubicación y Contacto</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© <span id="current-year"></span> Soluciones Guazú. Todos los derechos reservados · Posadas, Misiones.</p>
+        <p>Desarrollado con velocidad e IA para comercios y PyMEs del NEA.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante de WhatsApp -->
+  <a href="https://wa.me/5493764000000?text=Hola%20Soluciones%20Guaz%C3%BA!%20Vengo%20desde%20la%20web%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer"
+     aria-label="Contactar por WhatsApp"
+     class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-[#25D366] text-white font-bold text-sm shadow-2xl hover:scale-105 transition-transform">
+    <i data-lucide="message-circle" class="w-6 h-6 fill-white text-[#25D366]"></i>
+    <span class="hidden sm:inline">WhatsApp Directo</span>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS DE INTERACTIVIDAD                                             -->
+  <!-- ===================================================================== -->
+  <script>
+    // Inicializar iconos Lucide
+    lucide.createIcons();
+
+    // Año dinámico en footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Número de WhatsApp Business centralizado (cambiar aquí cuando se defina el definitivo)
+    const WHATSAPP_NUMBER = '+543764803852';
+
+    // 1. Menú Mobile Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Filtro de Soluciones por Rubro
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const solutionCards = document.querySelectorAll('.solution-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Actualizar estilos de botones
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-guazu-navy', 'text-white', 'shadow-md');
+          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        });
+        btn.classList.add('active', 'bg-guazu-navy', 'text-white', 'shadow-md');
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+
+        // Filtrar tarjetas
+        solutionCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 3. Calculadora Interactiva de Ahorro / ROI
+    const roiConfigs = {
+      kiosco: {
+        label1: 'Facturación diaria promedio',
+        min1: 80000, max1: 1500000, step1: 10000, val1: 250000,
+        format1: (v) => `$ ${v.toLocaleString('es-AR')}`,
+        label2: 'Horas semanales ordenando cuadernos / stock',
+        min2: 2, max2: 25, step2: 1, val2: 8,
+        format2: (v) => `${v} hs / sem`,
+        explanation: 'Estimación basada en un 4,5% de merma evitada (fiados olvidados, errores de caja y quiebres de stock) más el 75% del tiempo administrativo recuperado.',
+        calculate: (v1, v2) => {
+          const monthlySales = v1 * 26;
+          const savedLoss = monthlySales * 0.045;
+          const savedHours = Math.round(v2 * 4 * 0.75);
+          return { money: Math.round(savedLoss), hours: savedHours };
+        }
+      },
+      peluqueria: {
+        label1: 'Turnos perdidos o cancelados a última hora por semana',
+        min1: 1, max1: 25, step1: 1, val1: 5,
+        format1: (v) => `${v} turnos / sem`,
+        label2: 'Valor promedio del servicio (corte, color, estética)',
+        min2: 8000, max2: 60000, step2: 1000, val2: 18000,
+        format2: (v) => `$ ${v.toLocaleString('es-AR')}`,
+        explanation: 'Los recordatorios automáticos por WhatsApp recuperan hasta el 70% de las inasistencias semanales y liberan horas de atención en el chat.',
+        calculate: (v1, v2) => {
+          const recoveredAppointments = v1 * 4 * 0.70;
+          const money = Math.round(recoveredAppointments * v2);
+          const hours = Math.round((v1 * 0.4 + 3) * 4);
+          return { money, hours };
+        }
+      },
+      flota: {
+        label1: 'Cantidad de vehículos / utilitarios activos',
+        min1: 1, max1: 30, step1: 1, val1: 4,
+        format1: (v) => `${v} vehículos`,
+        label2: 'Gasto mensual en combustible por vehículo',
+        min2: 150000, max1_unused: 0, max2: 1500000, step2: 25000, val2: 450000,
+        format2: (v) => `$ ${v.toLocaleString('es-AR')}`,
+        explanation: 'Auditar cargas y mantenimientos preventivos reduce en promedio un 12% los desvíos de combustible y evita roturas mecánicas mayores.',
+        calculate: (v1, v2) => {
+          const totalFuel = v1 * v2;
+          const money = Math.round(totalFuel * 0.12);
+          const hours = Math.round(v1 * 3.5);
+          return { money, hours };
+        }
+      }
+    };
+
+    let currentRoiKey = 'kiosco';
+    const slider1 = document.getElementById('slider1');
+    const slider2 = document.getElementById('slider2');
+    const slider1Label = document.getElementById('slider1-label');
+    const slider2Label = document.getElementById('slider2-label');
+    const slider1Value = document.getElementById('slider1-value');
+    const slider2Value = document.getElementById('slider2-value');
+    const slider1Min = document.getElementById('slider1-min');
+    const slider1Max = document.getElementById('slider1-max');
+    const slider2Min = document.getElementById('slider2-min');
+    const slider2Max = document.getElementById('slider2-max');
+    const roiExplanation = document.getElementById('roi-explanation');
+    const roiMoneyOutput = document.getElementById('roi-money-output');
+    const roiHoursOutput = document.getElementById('roi-hours-output');
+    const roiWhatsappBtn = document.getElementById('roi-whatsapp-btn');
+
+    function updateRoiDisplay() {
+      const cfg = roiConfigs[currentRoiKey];
+      const v1 = Number(slider1.value);
+      const v2 = Number(slider2.value);
+
+      slider1Value.textContent = cfg.format1(v1);
+      slider2Value.textContent = cfg.format2(v2);
+
+      const { money, hours } = cfg.calculate(v1, v2);
+      const formattedMoney = `$ ${money.toLocaleString('es-AR')}`;
+      roiMoneyOutput.textContent = formattedMoney;
+      roiHoursOutput.textContent = `${hours} hs / mes`;
+
+      const msg = encodeURIComponent(`Hola Soluciones Guazú! Probé la calculadora en la web (rubro: ${currentRoiKey.toUpperCase()}), me dio un ahorro estimado de ${formattedMoney}/mes y quiero ver una demo.`);
+      roiWhatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+    }
+
+    function loadRoiTab(key) {
+      currentRoiKey = key;
+      const cfg = roiConfigs[key];
+
+      slider1Label.textContent = cfg.label1;
+      slider1.min = cfg.min1;
+      slider1.max = cfg.max1;
+      slider1.step = cfg.step1;
+      slider1.value = cfg.val1;
+      slider1Min.textContent = cfg.format1(cfg.min1);
+      slider1Max.textContent = cfg.format1(cfg.max1);
+
+      slider2Label.textContent = cfg.label2;
+      slider2.min = cfg.min2;
+      slider2.max = cfg.max2;
+      slider2.step = cfg.step2;
+      slider2.value = cfg.val2;
+      slider2Min.textContent = cfg.format2(cfg.min2);
+      slider2Max.textContent = cfg.format2(cfg.max2);
+
+      roiExplanation.textContent = cfg.explanation;
+      updateRoiDisplay();
+    }
+
+    document.querySelectorAll('.roi-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.roi-tab').forEach(t => {
+          t.classList.remove('active', 'bg-guazu-navy', 'text-white', 'shadow-md');
+          t.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        });
+        tab.classList.add('active', 'bg-guazu-navy', 'text-white', 'shadow-md');
+        tab.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        loadRoiTab(tab.getAttribute('data-roi'));
+      });
+    });
+
+    slider1.addEventListener('input', updateRoiDisplay);
+    slider2.addEventListener('input', updateRoiDisplay);
+
+    // Inicializar calculadora
+    loadRoiTab('kiosco');
+
+    // 4. Formulario de Contacto -> WhatsApp Business
+    document.getElementById('whatsapp-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('lead-name').value.trim();
+      const city = document.getElementById('lead-city').value.trim();
+      const rubro = document.getElementById('lead-rubro').value;
+      const solution = document.getElementById('lead-solution').value;
+      const notes = document.getElementById('lead-notes').value.trim();
+
+      let message = `Hola *Soluciones Guazú*! Quiero solicitar una demo.\n\n`;
+      message += `• *Nombre / Negocio:* ${name}\n`;
+      message += `• *Localidad:* ${city}\n`;
+      message += `• *Rubro:* ${rubro}\n`;
+      message += `• *Solución de interés:* ${solution}\n`;
+      if (notes) {
+        message += `• *Consulta:* ${notes}\n`;
+      }
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
